@@ -1,0 +1,75 @@
+[MASTER]
+# Python version and parallel jobs
+py-version=3.12
+jobs=4
+
+# Directories to ignore
+ignore=venv,env,build,dist,migrations,tests
+ignore-patterns=__pycache__,.*_pb2.py
+
+# Plugins (empty unless you use custom ones)
+load-plugins=
+
+[MESSAGES CONTROL]
+# Disable unnecessary or stylistic warnings
+disable=
+    C0114,  # missing-module-docstring
+    C0115,  # missing-class-docstring
+    C0116,  # missing-function-docstring
+    C0103,  # invalid-name (e.g. short vars)
+    R0903,  # too-few-public-methods
+    R0902,  # too-many-instance-attributes
+    R0913,  # too-many-arguments
+    R0914,  # too-many-locals
+    R0915,  # too-many-statements
+    R0801,  # duplicate-code
+    W0511,  # FIXME/TODO
+    W1203,  # logging-fstring-interpolation (allow f-strings)
+    W0703,  # broad-except
+    R1735,  # use 'with' for open
+    R0401,  # cyclic-import
+
+[FORMAT]
+# Match Black's style
+max-line-length=88
+indent-string='    '
+expected-line-ending-format=LF
+
+[BASIC]
+# Naming conventions
+variable-rgx=[a-z_][a-z0-9_]{0,30}$
+function-rgx=[a-z_][a-z0-9_]{0,30}$
+argument-rgx=[a-z_][a-z0-9_]{0,30}$
+attr-rgx=[a-z_][a-z0-9_]{0,30}$
+class-rgx=[A-Z_][a-zA-Z0-9]+$
+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$
+good-names=i,j,k,ex,Run,_,id
+
+[DESIGN]
+# Reasonable complexity thresholds
+max-args=8
+max-attributes=12
+max-branches=12
+max-locals=20
+max-statements=50
+max-parents=7
+
+[TYPECHECK]
+# Ignore missing members or dynamic attributes
+ignored-modules=requests,numpy,pandas,sqlalchemy,asyncpg
+ignored-classes=SQLObject,BaseModel
+generated-members=requests.*,cv2.*,numpy.*,torch.*,sqlalchemy.*,pydantic.*
+
+[IMPORTS]
+# Control import order — basic but flexible
+known-standard-library=asyncio,typing,uuid,os,sys,logging,json
+known-third-party=requests,sqlalchemy,pydantic,fastapi
+# No "known-local-folder" — not a valid key
+
+[LOGGING]
+logging-modules=logging
+
+[REPORTS]
+reports=no
+output-format=colorized
+score=no
